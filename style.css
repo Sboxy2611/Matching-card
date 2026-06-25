@@ -1,0 +1,89 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 20px 0;
+    background-color: #ffffff;
+}
+
+.grid{
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+.card{
+    margin: 5px;
+    position: relative;
+    transition: all 0.4s linear;
+    transform-style: preserve-3d;
+
+    /* background-color:bisque;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 150px;
+    width: 150px; */
+}
+
+.card,.back, .front{
+    height: 150px;
+    width: 150px;
+    
+}
+
+.back,.front{
+    position: absolute;
+    backface-visibility: hidden;
+}
+
+.front{
+    background: url('Matching card\star.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+}
+
+.back{
+    transform: rotateY(180deg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.selected{
+    border: 4px solid red;
+    transform: rotateY(180deg);
+}
+
+.match .front{
+    border: 4px solid black;
+    /* visibility: hidden; */
+    background-image: none !important;
+    
+}
+
+#win-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Box Styling */
+    background-color: yellow;
+    border: 5px solid black;
+    padding: 40px 60px;
+    border-radius: 15px;
+    
+    /* Text Styling */
+    color: black;
+    font-weight: bold;
+    font-size: 3rem;
+    text-align: center;
+    
+    /* Ensure it stays on top */
+    z-index: 1000;
+}
